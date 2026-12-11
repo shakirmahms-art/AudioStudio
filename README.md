@@ -1,5 +1,8 @@
 # استوديو معالجة وتحسين الصوت الرقمي
 
+<img width="1587" height="834" alt="image" src="https://github.com/user-attachments/assets/0a51c9c2-7a9b-4cae-a904-d367ebecdf2a" />
+
+
 مشروع مادة الوسائط المتعددة — علوم الحاسبات / المرحلة الرابعة  
 **منتج المشروع:** محمود شاكر محمود
 
