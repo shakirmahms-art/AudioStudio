@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audio Studio</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<section id="intro">
+  <button class="btn ghost langBtn">English</button>
+  <div class="introCard">
+    <div class="bars"><i style="--d:0.0s"></i><i style="--d:0.7s"></i><i style="--d:0.1s"></i><i style="--d:0.8s"></i><i style="--d:0.2s"></i><i style="--d:0.9s"></i><i style="--d:0.3s"></i><i style="--d:1.0s"></i><i style="--d:0.4s"></i><i style="--d:1.1s"></i><i style="--d:0.5s"></i><i style="--d:1.2s"></i><i style="--d:0.6s"></i><i style="--d:0.0s"></i><i style="--d:0.7s"></i><i style="--d:0.1s"></i><i style="--d:0.8s"></i><i style="--d:0.2s"></i><i style="--d:0.9s"></i><i style="--d:0.3s"></i><i style="--d:1.0s"></i><i style="--d:0.4s"></i><i style="--d:1.1s"></i><i style="--d:0.5s"></i><i style="--d:1.2s"></i><i style="--d:0.6s"></i><i style="--d:0.0s"></i><i style="--d:0.7s"></i><i style="--d:0.1s"></i><i style="--d:0.8s"></i><i style="--d:0.2s"></i><i style="--d:0.9s"></i><i style="--d:0.3s"></i><i style="--d:1.0s"></i></div>
+    <div class="kicker" data-t="course"></div>
+    <h1 data-t="title"></h1>
+    <p class="sub" data-t="subtitle"></p>
+    <div class="supervisor"><small data-t="supervisorLabel"></small><b data-t="supervisor"></b></div>
+    <div class="team">
+      <div class="member leader"><small data-t="leader"></small><b data-t="m1"></b></div>
+      <div class="member"><small data-t="member"></small><b data-t="m2"></b></div>
+      <div class="member"><small data-t="member"></small><b data-t="m3"></b></div>
+      <div class="member"><small data-t="member"></small><b data-t="m4"></b></div>
+    </div>
+    <button id="start" class="btn gold big" data-t="start"></button>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <div class="brand"><span class="logo">♫</span><div><b data-t="title"></b><small data-t="course"></small></div></div>
+    <div class="tools">
+      <button id="undo" class="btn ghost" disabled><span data-t="undo"></span></button>
+      <button id="redo" class="btn ghost" disabled><span data-t="redo"></span></button>
+      <button id="reset" class="btn maroon" disabled data-t="reset"></button>
+      <button id="open" class="btn teal" data-t="open"></button>
+      <button id="home" class="btn ghost" data-t="home"></button>
+      <button class="btn gold langBtn">English</button>
+    </div>
+  </header>
+  <input id="file" type="file" accept="audio/*,video/*,.mp3,.wav,.flac,.ogg,.m4a,.aac,.wma,.opus,.amr,.aiff" hidden>
+  <div id="layout">
+    <nav id="tabs"></nav>
+    <main>
+      <div id="drop" class="card">
+        <div class="dropIcon">⇩</div>
+        <h2 data-t="dropTitle"></h2><p data-t="dropSub"></p>
+        <div class="row center"><button id="browse" class="btn gold" data-t="browse"></button>
+        <button id="demo" class="btn teal" data-t="demo"></button></div>
+      </div>
+      <div id="work" hidden>
+        <div class="card player">
+          <div class="row between"><b id="fname"></b><span id="clock" class="mono">00:00.00</span></div>
+          <canvas id="wave" height="110" title=""></canvas>
+          <div class="row">
+            <button id="play" class="btn gold round">▶</button>
+            <button id="stop" class="btn ghost round">■</button>
+            <label class="check"><input type="checkbox" id="loop"><span data-t="loop"></span></label>
+            <label class="check"><input type="checkbox" id="ab"><span data-t="ab"></span></label>
+            <label class="vol"><span data-t="volume"></span><input id="volume" type="range" min="0" max="1" step="0.01" value="0.8"></label>
+          </div>
+        </div>
+        <div id="panel"></div>
+      </div>
+    </main>
+    <aside>
+      <div class="card"><h3 data-t="liveScope"></h3><canvas id="scopeL" height="80"></canvas><canvas id="scopeR" height="80" class="gap"></canvas></div>
+      <div class="card"><h3 data-t="liveSpec"></h3><canvas id="liveL" height="110"></canvas><canvas id="liveR" height="110" class="gap"></canvas></div>
+      <div class="card"><h3 data-t="readings"></h3><div id="meters" class="grid2"></div>
+        <div class="lr"><b>L</b><div class="level"><i id="levelL"></i></div><span id="dbL" class="mono"></span><b>R</b><div class="level"><i id="levelR"></i></div><span id="dbR" class="mono"></span></div></div>
+      <div class="card"><h3 data-t="history"></h3><ol id="history"></ol></div>
+    </aside>
+  </div>
+</div>
+<div id="busy" hidden><div class="spinner"></div></div>
+<div id="toast"></div>
+<script src="/i18n.js"></script><script src="/app.js"></script>
+</body></html>
